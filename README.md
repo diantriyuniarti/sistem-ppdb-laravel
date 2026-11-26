@@ -1,94 +1,85 @@
-# 🏫 Sistem Penerimaan Peserta Didik Baru (PPDB) Online — Laravel 8 & MySQL
+# Sistem Penerimaan Peserta Didik Baru (PPDB) Online
 
-[![Laravel](https://img.shields.io/badge/Laravel-8.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
-[![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white)](https://php.net/)
-[![MySQL](https://img.shields.io/badge/MySQL-Relational_DB-4479A1?logo=mysql&logoColor=white)](https://mysql.com/)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-4.x-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
-> **Aplikasi Web Manajemen Penerimaan Peserta Didik Baru (PPDB) Sekolah Lengkap Berbasis Framework Laravel.**  
-> Dikembangkan oleh **Dian Tri Yuniarti** untuk mendigitalisasi alur pendaftaran siswa baru, verifikasi berkas oleh panitia, cetak kartu bukti pendaftaran (PDF), dan rekapitulasi data pendaftar (Excel).
+Framework: Laravel 8 & MySQL  
+Pengembang: Dian Tri Yuniarti  
+Program Studi S1 Teknik Informatika, Universitas Pamulang
 
 ---
 
-## 🌟 Fitur Utama
+## Deskripsi Sistem
 
-### 1. 👥 Portal Calon Siswa
-- **Registrasi & Login Akun Siswa**: Pengisian akun menggunakan NISN dan password terenkripsi (`bcrypt`).
-- **Formulir Biodata Lengkap**: Input data identitas diri, data orang tua / wali murid, dan data asal sekolah.
-- **Unggah Berkas Pendukung**: Upload scan Kartu Keluarga (KK), Akta Kelahiran, dan Ijazah / SKL.
-- **Cetak Bukti Pendaftaran (PDF)**: Export kartu tanda bukti pendaftaran siap cetak menggunakan pustaka `barryvdh/laravel-dompdf`.
+Sistem Penerimaan Peserta Didik Baru (PPDB) Online adalah aplikasi berbasis web yang dirancang untuk mendigitalisasi proses registrasi siswa baru, verifikasi dokumen administratif oleh panitia sekolah, penerbitan kartu tanda bukti pendaftaran berformat PDF, serta rekapitulasi data pendaftar ke lembar kerja Excel.
 
-### 2. 🛡️ Portal Administrator & Panitia PPDB
-- **Dashboard Statistik Penerimaan**: Ringkasan jumlah pendaftar harian, status kelulusan, dan kuota penerimaan.
-- **Manajemen & Verifikasi Berkas**: Panitia dapat meninjau kelengkapan dokumen siswa dan mengubah status verifikasi.
-- **Export Data ke Excel**: Download rekapitulasi data pendaftar format `.xlsx` menggunakan `maatwebsite/excel`.
-- **Manajemen Akun Panitia**: Penambahan akun panitia dan fitur ubah password admin terproteksi.
-- **Notifikasi Interaktif**: Alert konfirmasi tindakan menggunakan `realrashid/sweet-alert`.
+Sistem ini memisahkan hak akses antara calon siswa dan panitia sekolah menggunakan mekanisme autentikasi dan middleware Laravel.
 
 ---
 
-## 💻 Tech Stack
+## Fitur Utama
 
-- **Backend Framework**: Laravel 8.x
-- **Bahasa Pemrograman**: PHP 8.x
-- **Basis Data**: MySQL / MariaDB (Didukung skema migrasi dan file `database/ppdb.sql`)
-- **Frontend / Templating**: Blade Templates, Bootstrap, jQuery, SweetAlert
-- **Pustaka Tambahan**:
-  - `barryvdh/laravel-dompdf`: Cetak kartu pendaftaran PDF
-  - `maatwebsite/excel`: Export rekapitulasi data siswa ke spreadsheet Excel
-  - `realrashid/sweet-alert`: UI notifikasi interaktif
+1. Modul Calon Siswa
+   * Registrasi akun dan login berbasis NISN
+   * Pengisian formulir biodata lengkap (data pribadi, data orang tua/wali, data asal sekolah)
+   * Unggah dokumen persyaratan (Kartu Keluarga, Akta Kelahiran, SKL)
+   * Cetak kartu bukti pendaftaran format PDF menggunakan library `barryvdh/laravel-dompdf`
+
+2. Modul Administrator dan Panitia PPDB
+   * Dashboard statistik jumlah pendaftar dan kuota penerimaan
+   * Verifikasi kelengkapan berkas pendaftaran calon siswa
+   * Ekspor rekapitulasi data pendaftar ke format Excel (.xlsx) menggunakan `maatwebsite/excel`
+   * Manajemen akun panitia dan pengaturan profil sekolah
 
 ---
 
-## 🏗️ Struktur Direktori
+## Arsitektur Teknologi
+
+* Framework: Laravel 8.x
+* Bahasa Pemrograman: PHP 8.x
+* Basis Data: MySQL / MariaDB (skema tabel SQL disertakan pada `database/ppdb.sql`)
+* Template Engine: Laravel Blade
+* Styling: Bootstrap 4, jQuery, SweetAlert
+
+---
+
+## Struktur Direktori
 
 ```text
 sistem-ppdb-laravel/
 ├── app/
-│   ├── Http/Controllers/       # Controller: PPDB, CalonSiswa, Biodata, Dashboard, Export
+│   ├── Http/Controllers/       # Controller logika bisnis (PPDB, Siswa, Admin, Ekspor)
 │   └── Models/                 # Model Eloquent ORM
 ├── database/
-│   ├── migrations/             # Migrasi tabel basis data
-│   ├── seeders/                # Data awal pengujian
+│   ├── migrations/             # File migrasi skema tabel
 │   └── ppdb.sql                # Dump SQL database siap impor
 ├── resources/
-│   └── views/                  # Tampilan antarmuka Blade (Portal Siswa & Dashboard Admin)
+│   └── views/                  # Tampilan antarmuka Blade
 ├── routes/
-│   └── web.php                 # Routing aplikasi web terproteksi middleware Auth
+│   └── web.php                 # Definisi rute aplikasi
 ├── composer.json
 └── README.md
 ```
 
 ---
 
-## 🚀 Panduan Instalasi & Menjalankan
+## Panduan Instalasi Lokal
 
-### 1. Prasyarat
-- PHP >= 7.4 / 8.0
-- Composer
-- MySQL / MariaDB (XAMPP / Laragon)
-
-### 2. Langkah Instalasi
-
-1. **Clone repository ini:**
+1. Clone repositori:
    ```bash
    git clone git@github.com:diantriyuniarti/sistem-ppdb-laravel.git
    cd sistem-ppdb-laravel
    ```
 
-2. **Instal dependensi Composer:**
+2. Instal dependensi Composer:
    ```bash
    composer install
    ```
 
-3. **Salin file konfigurasi environment:**
+3. Salin file environment dan generate application key:
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
 
-4. **Konfigurasi Database di `.env`:**
+4. Konfigurasi kredensial basis data pada file `.env`:
    ```env
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
@@ -98,24 +89,10 @@ sistem-ppdb-laravel/
    DB_PASSWORD=
    ```
 
-5. **Migrasi atau Impor Database:**
-   Impor file `database/ppdb.sql` melalui phpMyAdmin ke database `db_ppdb`, atau jalankan:
-   ```bash
-   php artisan migrate
-   ```
+5. Impor file `database/ppdb.sql` ke database lokal MySQL.
 
-6. **Jalankan Aplikasi:**
+6. Jalankan server lokal:
    ```bash
    php artisan serve
    ```
-   Aplikasi dapat diakses melalui browser di `http://127.0.0.1:8000`.
-
----
-
-## 👩‍💻 Pengembang
-
-**Dian Tri Yuniarti**  
-- Lulusan S1 Teknik Informatika — Universitas Pamulang (IPK: 3.65)  
-- Portofolio Resmi: [diantriyuniarti.github.io](https://diantriyuniarti.github.io)  
-- LinkedIn: [Dian Tri Yuniarti](https://linkedin.com/in/diantriyuniarti)  
-- Email: `diantriyuniarti025@gmail.com`
+   Aplikasi dapat diakses pada alamat `http://127.0.0.1:8000`.
